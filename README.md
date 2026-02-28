@@ -39,7 +39,41 @@ A função OACE agrega essas métricas em um único score $S_{\phi}$, usando a f
 
 ### 4. Pesos de Métricas com AHP
 
-Para garantir uma ponderação objetiva das métricas de assertividade e custo dentro do OACE, o **Analytic Hierarchy Process (AHP)** é empregado[cite: 87]. O AHP permite a derivação de pesos de prioridade para cada métrica com base em comparações paritárias, transformando um problema complexo em uma hierarquia de critérios[cite: 88, 90].
+Para garantir uma ponderação objetiva das métricas de assertividade e custo dentro do OACE, o **Analytic Hierarchy Process (AHP)** é empregado. O AHP auxilia na definição de prioridades através de comparações paritárias entre os critérios.
+
+As matrizes de comparação pareada utilizadas para definir as preferências relativas entre as métricas de assertividade e custo são apresentadas abaixo:
+
+**Matriz de Comparação: Métricas de Assertividade**
+| Critérios | Top-1 | Top-5 | Precision | Recall | F1-Score |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Top-1** | 1 | 8/3 | 8/5 | 8/3 | 8 |
+| **Top-5** | 3/8 | 1 | 3/5 | 1 | 3 |
+| **Precision** | 5/8 | 5/3 | 1 | 5/3 | 5 |
+| **Recall** | 3/8 | 1 | 3/5 | 1 | 3 |
+| **F1-Score** | 1/8 | 1/3 | 1/5 | 1/3 | 1 |
+
+**Matriz de Comparação: Métricas de Custo**
+| Critérios | MTP | TPI | MS | GFLOPs |
+| :--- | :---: | :---: | :---: | :---: |
+| **MTP** | 1 | 1/5 | 1 | 1/3 |
+| **TPI** | 5 | 1 | 5 | 3 |
+| **MS** | 1 | 1/5 | 1 | 1/3 |
+| **GFLOPs** | 3 | 1/3 | 3 | 1 |
+
+A partir destas matrizes, foram calculados os seguintes pesos utilizados no estudo:
+
+**Pesos Determinados via AHP**
+| Category | Metric | Weight ($w$) |
+| :--- | :--- | :---: |
+| **Assertiveness $A(m)$** | Top-1 | 0.1792 |
+| | Top-5 | 0.0652 |
+| | Precision | 0.2201 |
+| | Recall | 0.2201 |
+| | F1-Score | 0.3153 |
+| **Cost $C(m)$** | MTP | 0.0955 |
+| | TPI | 0.5596 |
+| | MS | 0.0955 |
+| | GFLOPs | 0.2495 |
 
 ### 5. Treinamento e Avaliação das Arquiteturas Candidatas
 

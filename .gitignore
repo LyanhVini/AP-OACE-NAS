@@ -51,8 +51,6 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 cover/
-results/experiments*/
-results/experiments*/
 # Translations
 *.mo
 *.pot
